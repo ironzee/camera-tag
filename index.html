@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a19">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Camera Tag by Ironzee</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./camera-tag.js"></script>
+</head>
+<body>
+  <main>
+    <header class="bar" aria-label="Camera Tag">
+      <span class="identity"><b>CAMERA TAG</b><small>by Ironzee</small></span>
+      <span class="chip">b0.1 · Solo</span>
+    </header>
+    <section id="setup" class="setup" aria-labelledby="headline">
+      <div class="poster" aria-hidden="true"><span class="poster-caption">STATION 01</span><span class="glyph">01</span><span class="poster-caption">CAMERA TAG CLUB</span></div>
+      <div class="intro"><p class="eyebrow">A PRINT-AND-PLAY CAMERA GAME</p><h1 id="headline">Find the card.<br>Tap to tag it.</h1>
+        <p>Put the station card on a wall or table. When it lights up on your screen, tap the card to score.</p>
+        <div class="setup-actions"><button id="start" class="primary" type="button">Start camera</button><a href="./station.html" target="_blank" rel="noopener">Print station card</a></div>
+        <p class="privacy">No account or mic. Camera frames stay on this device.</p><p id="camera-error" role="alert" hidden></p>
+      </div>
+    </section>
+    <section id="live" class="live" aria-label="Station card challenge" hidden>
+      <div class="play-status"><div><span class="eyebrow">SCORE</span><output id="score" aria-label="Score">0</output></div><div class="actions"><button id="reset" type="button">Reset score</button><button id="stop" type="button">Stop camera</button></div></div>
+      <div id="stage" class="stage" role="region" aria-label="Live camera. Tap the outlined printed station card to tag it.">
+        <video id="camera" autoplay muted playsinline aria-hidden="true"></video>
+        <svg id="overlay" aria-hidden="true" preserveAspectRatio="none" hidden><polygon id="outline" points=""></polygon></svg>
+      </div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite">Find the printed station card.</p>
+    </section>
+    <footer>Use a stationary card in a clear space. <a href="./station.html" target="_blank" rel="noopener">Station card</a></footer>
+  </main>
+</body>
+</html>
