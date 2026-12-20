@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101824"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'self' blob:; base-uri 'none'; form-action 'none'"><title>Camera Tag Arcade by Ironzee</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./arcade.css"><script type="module" src="./arcade.js"></script></head>
+<body><main class="cabinet">
+ <header><div class="identity"><p>CAMERA TAG</p><h1>ARCADE <span>by Ironzee</span></h1></div><a class="back" href="./index.html">Camera cards</a><span class="version">b0.4</span></header>
+ <div class="stats" aria-label="Round status"><div><span>SCORE</span><output id="arcade-score">0</output></div><div><span>LIVES</span><output id="arcade-lives">3</output></div><div><span>ENERGY</span><output id="arcade-ammo">6 / 6</output></div></div>
+ <section id="arcade-field" class="field" aria-label="Virtual drone arena. Drag to aim." tabindex="0">
+  <video id="arcade-camera" autoplay muted playsinline aria-hidden="true" hidden></video>
+  <svg class="arena" viewBox="0 0 500 330" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102638"/><stop offset="1" stop-color="#28485b"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#1b314b"/><stop offset="1" stop-color="#101e35"/></linearGradient><radialGradient id="lamp"><stop stop-color="#8dffde" stop-opacity=".78"/><stop offset="1" stop-color="#56e5ed" stop-opacity="0"/></radialGradient></defs>
+    <rect width="500" height="330" fill="url(#sky)"/><path d="M0 252 125 151H375L500 252V330H0" fill="url(#floor)"/>
+    <path d="M0 251 125 151h250l125 100M0 286 164 151m77 0L166 330m93-179 76 179m0-179 165 136M95 176h310M64 201h371M28 229h444M0 269h500M0 309h500" fill="none" stroke="#3492ad" stroke-opacity=".32"/>
+    <path d="M82 163V59l44 12v80m291 12V59l-44 12v80m-247 0V71h247v80M18 202V31l47 16v116m417 39V31l-47 16v116" fill="none" stroke="#6895b9" stroke-opacity=".51" stroke-width="2"/>
+    <path d="M111 72v77m278-77v77m-247-66h215" stroke="#73ffe3" stroke-opacity=".77" stroke-width="2"/>
+    <ellipse cx="250" cy="117" rx="140" ry="69" fill="url(#lamp)" opacity=".38"/><path d="M207 111h86m-71 13h56" stroke="#ffe285" stroke-width="3" opacity=".6"/>
+    <path d="M0 247h41m418 0h41M202 198h96" stroke="#63ddf4" stroke-width="4" opacity=".65"/>
+  </svg>
+  <div id="arcade-drone" class="drone" aria-hidden="true" hidden>
+   <svg viewBox="0 0 116 88" aria-hidden="true"><path d="M18 32H5m106 0H98M16 49H9m98 0h-7" stroke="#ffb453" stroke-width="5" stroke-linecap="round"/><path d="M25 24 44 12h29l18 12 10 21-13 17-28 12-31-11-12-18z" fill="#271f4d" stroke="#ffd378" stroke-width="5"/><path d="M33 31h51a9 9 0 0 1 0 18H33a9 9 0 0 1 0-18z" fill="#fbb965"/><circle cx="58" cy="40" r="6" fill="#48336c"/><path d="M45 70h26" stroke="#fa9edb" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <span class="aim-label" aria-hidden="true">DRAG TO AIM</span>
+  <button type="button" id="energy-pickup" class="energy-pickup" hidden><span aria-hidden="true">+</span> ENERGY PACK</button>
+  <div id="reticle" class="reticle" aria-hidden="true"></div>
+  <div id="effect" class="effect" aria-hidden="true" hidden></div>
+  <div class="toy" aria-label="Fictional toy blaster"><svg viewBox="0 0 400 255" aria-hidden="true"><defs><linearGradient id="toy-body" x2="1" y2="1"><stop stop-color="#e0fe91"/><stop offset="1" stop-color="#99db64"/></linearGradient><linearGradient id="toy-beam" x2="0" y2="1"><stop stop-color="#83f6f1"/><stop offset="1" stop-color="#28acd2"/></linearGradient></defs><path d="M93 255 113 157l58-13 73 16 52 95z" fill="#254258" stroke="#111e31" stroke-width="8"/><path d="M124 174 104 124l25-27 43-7h56l42 13 36 35-52 47-69 15z" fill="url(#toy-body)" stroke="#162e42" stroke-width="8"/><path d="M168 103l4-33 19-35h48l22 32 18 42-36 12h-51z" fill="#ff9858" stroke="#29354b" stroke-width="8"/><path d="M195 46h39l11 16-16 14h-31l-13-15z" fill="url(#toy-beam)" stroke="#5e3254" stroke-width="6"/><path d="M148 124h97l22 19-24 20h-85l-22-21z" fill="#345471" stroke="#2a3a55" stroke-width="5"/><path d="M156 141h13m14 0h13m14 0h13m14 0h13" stroke="#83fbf1" stroke-width="6" stroke-linecap="round"/><path d="m250 177-13 30m-84-26 11 24" stroke="#ffd983" stroke-width="7" stroke-linecap="round"/></svg></div>
+  <div id="round-cover" class="round-cover"><p>REAR CAMERA BACKDROP · VIRTUAL TARGETS</p><h2 id="round-title">Drone Circuit</h2><button type="button" id="arcade-start">Start camera arcade</button><button type="button" id="arcade-off">Play without camera</button><p id="arcade-camera-error" role="alert" hidden></p></div>
+ </section>
+ <div class="health-track" aria-hidden="true"><progress id="wave-clock" value="1" max="1"></progress></div>
+ <div class="utility"><span id="arcade-video-state">Camera off</span><span>Spare packs <output id="arcade-reserve">1</output></span><button type="button" id="arcade-stop" hidden>Stop camera</button></div>
+ <p id="arcade-notice" class="notice" role="status">Drag to aim. Tap FIRE to tag a drone.</p>
+ <nav class="actions" aria-label="Arcade controls"><button type="button" id="scan-floor">Scan floor</button><button type="button" id="recharge">Reload</button><button type="button" id="fire">FIRE</button></nav>
+ <footer>Virtual targets only · video stays on this device. Keyboard: arrows, Space, R.</footer>
+</main></body></html>
