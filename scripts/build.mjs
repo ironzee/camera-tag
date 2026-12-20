@@ -1,0 +1,12 @@
+import { build } from 'esbuild';
+import QRCode from 'qrcode';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { CARD } from '../src/game.mjs';
+const location = p => new URL(p, import.meta.url);
+const out = location('../build/');
+await rm(out,{force:true,recursive:true});await mkdir(out);
+for(const p of ['index.html','styles.css','station.html']) await cp(location(`../public/${p}`),new URL(p,out));
+const svg=await QRCode.toString(CARD,{type:'svg',margin:4,errorCorrectionLevel:'M'});
+await writeFile(new URL('station.svg',out),svg);
+await writeFile(new URL('NOTICE.txt',out),`Camera Tag by Ironzee\n\njsQR 1.4.0, distributed under Apache License 2.0.\nhttps://github.com/cozmo/jsQR\n\n${await readFile(location('../node_modules/jsqr/LICENSE'),'utf8')}`);
+await build({entryPoints:[location('../src/ui.mjs').pathname],outfile:new URL('camera-tag.js',out).pathname,bundle:true,minify:true,format:'esm',target:['safari15','chrome109'],legalComments:'eof'});
